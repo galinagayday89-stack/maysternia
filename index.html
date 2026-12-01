@@ -61,14 +61,15 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#f7d4a8 10%,#b77a4c 90
 .orn i{flex:1;height:1px;background:linear-gradient(90deg,var(--copper2),rgba(168,112,74,.2))}
 .orn i:last-child{background:linear-gradient(90deg,rgba(168,112,74,.2),var(--copper2) 40%,transparent)}
 
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:26px;position:relative}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:26px;position:relative}
+@media (max-width:1320px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:168px;padding:24px 26px;
   border-radius:12px;border:1px solid var(--line-cu);background:linear-gradient(135deg,#2a2036,#1b1524);
   color:var(--text);cursor:pointer;text-align:left;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .card:hover{transform:translateY(-2px);border-color:var(--copper)}
 .card[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 12px 40px -12px rgba(217,162,115,.4)}
 .card .ic{width:54px;height:54px;stroke:var(--copper);fill:none;stroke-width:1.5;position:relative;z-index:1}
-.card span{font-family:var(--f-display);font-weight:500;font-size:26px;line-height:1.12;position:relative;z-index:1;max-width:11ch}
+.card span{font-family:var(--f-display);font-weight:500;font-size:24px;line-height:1.12;position:relative;z-index:1;max-width:11ch}
 .card .art{position:absolute;right:0;top:0;height:100%;width:62%;pointer-events:none}
 .card .go{position:absolute;right:18px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--copper);
   display:grid;place-items:center;background:rgba(20,16,25,.55);z-index:1}
@@ -200,6 +201,23 @@ body.locked .app{display:none}
 .gsub{font-weight:600;color:#5a3a9e;margin-top:4px}
 .glist{margin:0;padding-left:20px;font-variant-numeric:tabular-nums;columns:2;column-gap:24px}
 @media (max-width:900px){.ideas{margin-left:0}}
+
+/* зимові світлини */
+.card .newtag{position:absolute;top:14px;right:16px;z-index:2;font-style:normal;font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:linear-gradient(180deg,#e2ae80,#b97c51);color:#2a1810;font-weight:700}
+.wstyles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.wtile{position:relative;display:flex;align-items:flex-end;min-height:84px;padding:10px 12px;border-radius:12px;border:1.5px solid #4a3c62;cursor:pointer;overflow:hidden;background:var(--g)}
+.wtile::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,20,0) 25%,rgba(15,11,20,.78))}
+.wtile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.wtile b{position:relative;font-weight:600;font-size:14.5px;line-height:1.25;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.wtile:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,201,159,.45)}
+.wtile:has(input:checked)::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--gold);font-weight:700}
+.wtile:has(input:focus-visible){outline:2px solid var(--copper);outline-offset:2px}
+.wlab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.wlab label{font-size:14px;color:var(--muted)}
+.wdesc{font-size:14px;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+.wsugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini.lnk{text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.wtip{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.55}
+.wtip b{color:var(--text)}
 @media (max-width:1100px){.work{grid-template-columns:1fr}.out{position:static}.card span{font-size:23px}}
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
@@ -344,6 +362,22 @@ body.locked .app{display:none}
             <span>Інтерактивні вправи</span>
             <i class="go"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></i>
           </button>
+          <button class="card" type="button" data-mode="winter" aria-pressed="false"><em class="newtag">Нове</em>
+            <svg class="art" viewBox="0 0 240 170" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2148"/><stop offset=".7" stop-color="#3e4f86"/><stop offset="1" stop-color="#9fb5dc"/></linearGradient>
+              <linearGradient id="fade4" x1="0" x2="1"><stop offset="0" stop-color="#241b30"/><stop offset=".5" stop-color="#241b30" stop-opacity="0"/></linearGradient></defs>
+              <rect width="240" height="170" fill="url(#wsky)"/>
+              <circle cx="196" cy="36" r="13" fill="#f6e7c9" opacity=".9"/>
+              <path d="M0 140 Q60 118 120 132 T240 126 V170 H0Z" fill="#e9eef8"/>
+              <g fill="#20304f"><path d="M150 132 l14-44 14 44z M160 104 l4-30 4 30z"/><path d="M196 134 l11-34 11 34z"/><path d="M118 136 l9-26 9 26z"/></g>
+              <g fill="#ffffff" opacity=".85"><circle cx="130" cy="30" r="1.6"/><circle cx="160" cy="58" r="1.2"/><circle cx="220" cy="80" r="1.5"/><circle cx="108" cy="72" r="1.2"/><circle cx="186" cy="18" r="1"/><circle cx="232" cy="46" r="1.2"/><circle cx="142" cy="92" r="1.4"/></g>
+              <rect x="176" y="112" width="18" height="12" rx="2" fill="#f0c99f" opacity=".9"/>
+              <rect width="240" height="170" fill="url(#fade4)"/>
+            </svg>
+            <svg class="ic" viewBox="0 0 48 48"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M19 7l5 5 5-5M19 41l5-5 5 5M7 20l7-2-2-7M41 28l-7 2 2 7M7 28l7 2-2 7M41 20l-7-2 2-7"/></svg>
+            <span>Зимові світлини</span>
+            <i class="go"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></i>
+          </button>
         </div>
 
         <div class="work">
@@ -459,7 +493,41 @@ body.locked .app{display:none}
               </details>
             </div>
 
-            <div id="imageMode" hidden>
+                        <div id="winterMode" hidden>
+              <label class="drop" id="wDrop" for="wFile">
+                <input type="file" id="wFile" accept="image/png,image/jpeg,image/webp" hidden>
+                <span id="wDropInner"><strong>Завантажте своє фото</strong><br><small>чітке фото, де добре видно обличчя · можна перетягнути або вставити Ctrl+V</small></span>
+              </label>
+              <div class="f"><div class="wlab"><label>Вид зимової світлини</label><button class="mini sm" type="button" id="wRandom">🎲 Випадковий</button></div><div class="wstyles" id="wStyles"></div><p class="wdesc" id="wDesc"></p></div>
+              <div class="grid2">
+                <div class="f"><label for="wWho">Хто на фото</label><select id="wWho"></select></div>
+                <div class="f"><label for="wFrame">Кадр</label><select id="wFrame">
+                  <option value="half">Портрет по пояс</option><option value="close">Крупний план</option><option value="full">На весь зріст</option></select></div>
+                <div class="f"><label for="wExpr">Вираз обличчя</label><select id="wExpr">
+                  <option value="keep">Як на фото</option><option value="smile">Щира усмішка</option><option value="dream">Мрійливий погляд</option><option value="laugh">Радісний сміх</option><option value="wonder">Захоплено дивиться на сніжинки</option></select></div>
+                <div class="f"><label for="wOutfit">Одяг</label><select id="wOutfit">
+                  <option value="style">Під стиль світлини</option><option value="keep">Залишити одяг з фото</option>
+                  <option value="vyshyvanka">Вишиванка і теплий кожушок</option><option value="sweater">Святковий в'язаний светр</option><option value="elegant">Елегантне святкове вбрання</option></select></div>
+                <div class="f"><label for="wFormat">Формат</label><select id="wFormat">
+                  <option value="p34">Портрет 3:4</option><option value="p45">Допис 4:5</option><option value="sq">Квадрат 1:1</option><option value="st">Сторіс 9:16</option><option value="ls">Горизонтальний 16:9</option></select></div>
+              </div>
+              <div class="f"><label for="wLooks">Особливості зовнішності (необов'язково — допомагає зберегти схожість)</label>
+                <input type="text" id="wLooks" placeholder="Напр.: русяве кучеряве волосся до плечей, ластовиння, окуляри">
+                <div class="row-btns" style="margin:6px 0 0"><button class="mini sm" type="button" id="wDescribe" hidden>✦ Описати зовнішність за фото (Claude)</button></div></div>
+              <div class="grid2">
+                <div class="f"><label for="wText">Напис на світлині (необов'язково)</label><input type="text" id="wText" placeholder="Без напису">
+                  <div class="wsugg" id="wSugg"></div></div>
+                <div class="f"><label for="wTextPos">Де розмістити напис</label><select id="wTextPos"><option value="bottom">Унизу</option><option value="top">Угорі</option></select></div>
+              </div>
+              <div class="grid2">
+                <div class="f"><label for="wPlatform">Де генеруєте</label><select id="wPlatform">
+                  <option value="gemini">Gemini / Nano Banana — найкраще</option><option value="chatgpt">ChatGPT</option><option value="other">Інша нейромережа</option></select></div>
+                <div class="f"><label for="wWm">Водяний знак (можна очистити)</label><input type="text" id="wWm" value="Створено©Галина Гайдай"></div>
+              </div>
+              <label class="check"><input type="checkbox" id="wSeries"> Серія з 4 кадрів — різні пози й ракурси однієї фотосесії</label>
+              <p class="note" id="wNote"></p>
+            </div>
+<div id="imageMode" hidden>
               <p class="vsteps"><b>Як це працює:</b> 1) завантажте зображення-зразок; 2) оберіть, що з ним зробити, і натисніть «Створити запит»; 3) у панелі праворуч скопіюйте зображення і запит та вставте обидва в ChatGPT або Gemini — отримаєте готовий промпт.</p>
               <label class="drop" id="drop" for="file">
                 <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
@@ -536,6 +604,16 @@ body.locked .app{display:none}
                 <a class="mini lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Відкрити Gemini ↗</a>
               </div>
             </div>
+            <div class="cwprev" id="wAct" hidden>
+              <div class="row-btns">
+                <button class="mini" type="button" id="wCopyImg">🖼 Копіювати фото</button>
+                <button class="mini" type="button" id="wVideo">🎬 Оживити: промпт для відео</button>
+                <a class="mini lnk" href="https://gemini.google.com/app" target="_blank" rel="noopener">Відкрити Gemini ↗</a>
+                <a class="mini lnk" href="https://chatgpt.com/" target="_blank" rel="noopener">Відкрити ChatGPT ↗</a>
+              </div>
+              <p class="wtip"><b>Як отримати світлину:</b> відкрийте Gemini або ChatGPT, прикріпіть своє фото (або вставте Ctrl+V після «Копіювати фото»), вставте промпт і надішліть.<br>
+              Обличчя вийшло несхожим? Напишіть у тому ж чаті: <b>«Зроби обличчя точно як на прикріпленому фото, не змінюй риси»</b>.</p>
+            </div>
             <p class="note warn" id="mjnote" hidden>Midjourney погано пише кирилицю: заголовки краще додати потім у Canva.</p>
             <svg class="leaf" viewBox="0 0 90 120" fill="none" stroke="#a8704a" stroke-width="1" aria-hidden="true">
               <path d="M70 120 C60 90 50 60 30 30"/><path d="M58 88 c-16 0-26-10-30-24 c14 0 26 10 30 24z" fill="#3a2a40"/><path d="M48 64 c12-6 16-18 14-32 c-10 6-14 18-14 32z" fill="#3a2a40"/><path d="M40 48 c-14-2-22-12-24-26 c12 2 22 12 24 26z" fill="#3a2a40"/>
@@ -554,6 +632,38 @@ body.locked .app{display:none}
     </div>
   </main>
 </div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="snowBtn" class="snowbtn" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.4l3.4-.9-.9-3.4M20.4 13.6l-3.4.9.9 3.4M3.6 13.6l3.4.9-.9 3.4M20.4 10.4l-3.4-.9.9-3.4"/></svg><span>Сніг</span></button>
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;z-index:40}
+.snowbtn{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px 10px 12px;border-radius:999px;border:1px solid var(--copper);background:rgba(20,16,25,.82);color:var(--gold);font:600 15px var(--f-body);cursor:pointer;
+  box-shadow:0 8px 24px -10px rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.snowbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;transition:transform .6s}
+.snowbtn:hover svg{transform:rotate(60deg)}
+.snowbtn[aria-pressed="false"]{color:var(--dim);border-color:var(--line)}
+.snowbtn[aria-pressed="false"] span::after{content:" вимк."}
+</style>
+<script>
+(()=>{ const c=document.getElementById("snow"), b=document.getElementById("snowBtn"), x=c.getContext("2d");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let on, flakes=[], raf=0, W=0, H=0, last=0;
+  try{ const v=localStorage.getItem("mi-snow"); on = v===null ? !reduce : v==="1"; }catch{ on=!reduce; }
+  const mk=any=>{ const r=Math.random()*2.6+0.7; return {x:Math.random()*W, y:any?Math.random()*H:-8, r, s:r*0.32+0.25, w:Math.random()*6.28, a:Math.random()*0.45+0.35}; };
+  function size(){ const d=Math.min(2,window.devicePixelRatio||1); W=innerWidth; H=innerHeight; c.width=W*d; c.height=H*d; c.style.width=W+"px"; c.style.height=H+"px"; x.setTransform(d,0,0,d,0,0);
+    const n=Math.round(Math.min(130,W*H/15000)); while(flakes.length<n) flakes.push(mk(true)); flakes.length=n; }
+  function tick(t){ const dt=Math.min(3,(t-(last||t))/16.7); last=t; x.clearRect(0,0,W,H); x.fillStyle="#fff";
+    for(const f of flakes){ f.y+=f.s*dt; f.w+=0.012*dt; f.x+=Math.sin(f.w)*0.35*dt; if(f.y>H+6||f.x<-10||f.x>W+10) Object.assign(f,mk(false));
+      x.globalAlpha=f.a; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill(); }
+    raf=requestAnimationFrame(tick); }
+  function apply(){ b.setAttribute("aria-pressed",String(on)); b.title=on?"Вимкнути сніг":"Увімкнути сніг"; b.setAttribute("aria-label",b.title);
+    cancelAnimationFrame(raf); c.hidden=!on; if(on){ size(); last=0; raf=requestAnimationFrame(tick); } }
+  b.addEventListener("click",()=>{ on=!on; try{ localStorage.setItem("mi-snow",on?"1":"0"); }catch{} apply(); });
+  addEventListener("resize",()=>{ if(on) size(); });
+  document.addEventListener("visibilitychange",()=>{ cancelAnimationFrame(raf); if(!document.hidden&&on){ last=0; raf=requestAnimationFrame(tick); } });
+  apply();
+})();
+</script>
 <datalist id="subjects"><option value="Українська мова"><option value="Математика"><option value="Я досліджую світ"><option value="Літературне читання"><option value="Англійська мова"><option value="Інформатика"><option value="Мистецтво"><option value="Фізика"><option value="Виховна година"></datalist>
 
 <script src="config.js"></script>
@@ -653,11 +763,11 @@ let mode = "materials";
 function setMode(m){
   mode = m; if($("imgAct")) $("imgAct").hidden=true;
   document.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.mode===m)));
-  const img = m==="image";
-  $("textMode").hidden = img; $("imageMode").hidden = !img;
-  $("formTitle").textContent = img ? "Промпт за зображенням" : (m==="interactive" ? "Яку вправу створюємо?" : "Що створюємо?");
+  const img = m==="image", win = m==="winter";
+  $("textMode").hidden = img||win; $("imageMode").hidden = !img; $("winterMode").hidden = !win; $("wAct").hidden = !(win && wReady);
+  $("formTitle").textContent = win ? "Зимова світлина з вашого фото" : img ? "Промпт за зображенням" : (m==="interactive" ? "Яку вправу створюємо?" : "Що створюємо?");
   $("ctaText").textContent = img ? "Створити запит" : "Створити промпт";
-  if (!img){ const list = m==="interactive"?INTERACTIVE:MATERIALS; fill($("type"),list,Object.keys(list)[0]); syncBlank(); }
+  if (!img && !win){ const list = m==="interactive"?INTERACTIVE:MATERIALS; fill($("type"),list,Object.keys(list)[0]); syncBlank(); }
   renderCW(); renderCB(); renderGM(); renderIdeas(); syncVBox();
   updateCta();
 }
@@ -669,7 +779,7 @@ $("platform").onchange = () => { $("mjnote").hidden = $("platform").value!=="mj"
 
 const pl=(n,a,b,c)=>{ const m10=n%10, m100=n%100; return `${n} ${m10===1&&m100!==11?a:(m10>=2&&m10<=4&&(m100<12||m100>14))?b:c}`; };
 /* ---------- кросворд: складання сітки ---------- */
-const isCW = () => mode!=="image" && $("type").value==="Кросворд";
+const isCW = () => (mode!=="image"&&mode!=="winter") && $("type").value==="Кросворд";
 const norm = w => w.toUpperCase().replace(/[^А-ЯҐЄІЇЁA-Z]/g,"");
 function parseWords(txt){
   const seen=new Set(), out=[];
@@ -820,7 +930,7 @@ $("cwPng").onclick=()=>savePNG(false);
 $("cwKey").onclick=()=>savePNG(true);
 
 /* ---------- розфарбовка з кодом ---------- */
-const isCB = () => mode!=="image" && $("type").value==="Розфарбовка за кодом";
+const isCB = () => (mode!=="image"&&mode!=="winter") && $("type").value==="Розфарбовка за кодом";
 const CB_COLORS=[["червоний","#e5484d"],["жовтий","#f5c518"],["зелений","#3fa34d"],["синій","#3b6fd8"],["оранжевий","#f28c28"],["коричневий","#8b5a2b"]];
 let cbSeed=0, cb=null;
 function examplesFor(a, op, max){
@@ -957,7 +1067,7 @@ const GENERIC=[["Правила класу",""],["Розклад уроків","
 let ideasOff=0, aiIdeas=null;
 function ideaList(){
   if(aiIdeas) return aiIdeas;
-  if(mode!=="image" && $("type").value==="Листівка") return CARD_IDEAS;
+  if((mode!=="image"&&mode!=="winter") && $("type").value==="Листівка") return CARD_IDEAS;
   const s=$("subject").value.toLowerCase(); const key=Object.keys(IDEAS).find(k=>s.includes(k));
   return key?IDEAS[key]:GENERIC;
 }
@@ -997,7 +1107,7 @@ function heroText(){ const v=$("hero").value; if(v==="none") return null; if(v==
 
 /* ---------- ігри: бінго, лото, лабіринт ---------- */
 const GAMES=["Бінго","Лото","Лабіринт"];
-const isGM=()=>mode!=="image" && GAMES.includes($("type").value);
+const isGM=()=>(mode!=="image"&&mode!=="winter") && GAMES.includes($("type").value);
 const GM_KIND={"Бінго":[["math","Приклади → на картці відповіді"],["words","Слова"]],"Лото":[["math","Приклад і відповідь"],["words","Малюнок і слово"]],"Лабіринт":[["math","Приклади на розвилках"]]};
 const GM_SIZE={"Бінго":[["3","3×3"],["4","4×4"],["5","5×5"]],"Лото":[["6","6 пар (2×3)"],["9","9 пар (3×3)"],["12","12 пар (3×4)"]],"Лабіринт":[["3","3 розвилки"],["4","4 розвилки"],["5","5 розвилок"],["6","6 розвилок"]]};
 const GM_DEF={"Бінго":"4","Лото":"9","Лабіринт":"4"};
@@ -1166,7 +1276,7 @@ function stressRule(){
     : "\nНАГОЛОС: наголошена голосна, позначена в тексті великою літерою, на зображенні пишеться звичайною малою літерою зі знаком наголосу (´) рівно над нею. В інших буквах знаків немає, усі інші літери малі.");
 }
 function syncVBox(){
-  const show=mode!=="image" && !strictType();
+  const show=(mode!=="image"&&mode!=="winter") && !strictType();
   $("vBox").hidden=!show;
   $("stressOwnBox").hidden=!isStressTopic();
   if(show && $("vText").value && vKey!==curKey()) $("vNote").textContent="Тему чи зміст змінено — під час створення промпту текст буде перевірено заново.";
@@ -1194,6 +1304,152 @@ function verifyQuery(){
 }
 $("vText").addEventListener("change",()=>{ if($("vText").value.trim()) vKey=curKey(); });
 
+/* ---------- зимові світлини ---------- */
+const WSTYLES=[
+ {k:"Казковий зимовий ліс",g:"linear-gradient(160deg,#1f3b5c,#7fa7d4 60%,#e8f0fa)",d:"Засніжені ялини, лапатий сніг і золоте світло заходу сонця.",
+  scene:"зимовий ялиновий ліс, гілки під пухнастим снігом, повільно падає лапатий сніг, у повітрі іскряться сніжинки",light:"м'яке золоте світло заходу сонця крізь дерева, теплі відблиски на обличчі",outfit:"затишне зимове пальто, в'язаний шарф і шапка з помпоном",mood:"казкова, спокійна"},
+ {k:"Біля святкової ялинки",g:"linear-gradient(160deg,#3b1a1a,#a8452c 55%,#f0c99f)",d:"Затишна вітальня, гірлянди, подарунки під ялинкою.",
+  scene:"затишна вітальня зі святково прикрашеною ялинкою, теплі гірлянди, подарунки в яскравій обгортці під ялинкою",light:"тепле світло гірлянд, м'яке боке вогників на фоні",outfit:"святковий в'язаний светр",mood:"радісна, домашня"},
+ {k:"Затишок з какао",g:"linear-gradient(160deg,#2b1d16,#8a5a3c 60%,#e8c9a4)",d:"Вікно з морозними візерунками, свічки, плед і чашка какао.",
+  scene:"біля вікна з морозними візерунками, на підвіконні свічки й гілочки ялини, у руках чашка какао з маршмелоу",light:"тепле світло свічок і м'яке денне світло з вікна",outfit:"об'ємний в'язаний светр і плед на плечах",mood:"затишна, тепла"},
+ {k:"Гра в снігу",g:"linear-gradient(160deg,#5b8fd1,#bcd6f2 60%,#ffffff)",d:"Сонячний засніжений парк, санчата і сніговик.",
+  scene:"засніжений парк у сонячний день, поруч санчата і сніговик, сніг блищить, у повітрі летять сніжинки",light:"яскраве зимове сонце, блакитне небо",outfit:"яскрава зимова куртка, рукавички й шапка",mood:"весела, жвава"},
+ {k:"Українське Різдво",g:"linear-gradient(160deg,#2a1240,#8a2d2d 55%,#f0c99f)",d:"Хата під снігом, дідух, кутя, колядники з різдвяною зіркою.",
+  scene:"українська хата під снігом, на столі кутя і дідух, рушники з вишивкою, колядники з різдвяною зіркою",light:"тепле світло свічок і вікон у синіх зимових сутінках",outfit:"вишиванка, теплий кожушок і вовняна хустка або шапка",mood:"урочиста, традиційна"},
+ {k:"Зустріч зі Святим Миколаєм",g:"linear-gradient(160deg,#1c2148,#6a3d8a 55%,#f6e7c9)",d:"Святий Миколай у традиційному вбранні дарує подарунок.",
+  scene:"святковий вечір, Святий Миколай у традиційному єпископському вбранні з посохом дарує подарунок, навколо світяться сніжинки",light:"казкове тепле сяйво",outfit:"святковий зимовий одяг",mood:"чарівна, зворушлива"},
+ {k:"Сани в зимову ніч",g:"linear-gradient(160deg,#0f1630,#2e3f73 60%,#f0c99f)",d:"Дерев'яні сани з ліхтариками, засніжені ялини, зоряне небо.",
+  scene:"дерев'яні сани з ліхтариками й теплими пледами на засніженій дорозі, ялини під снігом, зоряне небо",light:"тепле світло ліхтариків і місячне сяйво",outfit:"тепле пальто з хутряним коміром і рукавички",mood:"романтична, казкова"},
+ {k:"Крижане королівство",g:"linear-gradient(160deg,#16324a,#6fb3d9 55%,#eaf6ff)",d:"Палац із криги, кришталь, морозні візерунки — фентезі.",
+  scene:"казковий крижаний палац із кришталевих колон, морозні візерунки, іскристі сніжинки, легкий туман",light:"холодне блакитне сяйво зі сріблястими відблисками",outfit:"розкішне вбрання з морозними візерунками й корона з крижаних кристалів",mood:"фентезійна, величава"},
+ {k:"Зимовий ярмарок",g:"linear-gradient(160deg,#2a1a10,#a8704a 55%,#ffd9a0)",d:"Будиночки з гірляндами, пряники, карусель, вечірні вогні.",
+  scene:"святковий зимовий ярмарок, дерев'яні будиночки з гірляндами, пряники й гарячий чай, карусель вдалині",light:"вечірні вогні гірлянд, тепле боке",outfit:"тепла зимова куртка і шарф",mood:"святкова, жвава"},
+ {k:"Ковзанка",g:"linear-gradient(160deg,#122040,#3b6fd8 55%,#d9e8ff)",d:"Ковзанка під відкритим небом, гірлянди над льодом.",
+  scene:"ковзанка під відкритим небом, гірлянди над льодом, ялинка вдалині, падає сніг",light:"вечірні вогні, відблиски на льоду",outfit:"теплий светр, шапка й ковзани",mood:"динамічна, радісна"},
+ {k:"Пряникова кухня",g:"linear-gradient(160deg,#3b2414,#b97c51 55%,#fbe3c8)",d:"Імбирні пряники, глазур і пряниковий будиночок.",
+  scene:"святкова кухня, на столі імбирні пряники, глазур, борошно і пряниковий будиночок",light:"тепле домашнє світло",outfit:"святковий фартух поверх светра",mood:"домашня, весела"},
+ {k:"У сніговій кулі",g:"linear-gradient(160deg,#1d2a44,#7f9cc9 55%,#f4f7ff)",d:"Мініатюрна казкова сцена всередині скляної кулі.",
+  scene:"мініатюрна казкова сцена всередині скляної снігової кулі на дерев'яній підставці, всередині кружляє сніг і стоїть маленька засніжена ялинка",light:"м'яке світло з відблисками на склі",outfit:"зимовий одяг",mood:"чарівна",art:"людина як мініатюрна реалістична фігурка всередині снігової кулі, макрозйомка"},
+ {k:"Ретро-листівка",g:"linear-gradient(160deg,#4a2a2a,#c9845a 55%,#f3e2c4)",d:"Вінтажна новорічна листівка 1960-х, зерно і текстура паперу.",
+  scene:"вінтажна новорічна листівка, ялинкові іграшки, сніжинки, декоративна рамка",light:"м'яке рівне світло",outfit:"святкове вбрання в стилі 1960-х років",mood:"ностальгійна",art:"стилізація під старовинну друковану листівку 1960-х: приглушені кольори, текстура паперу, легке зерно"},
+ {k:"3D-мультфільм",g:"linear-gradient(160deg,#2a1d52,#8a5dd9 55%,#ffd1e8)",d:"Персонаж сучасного 3D-анімаційного фільму в зимовому містечку.",
+  scene:"казкове зимове містечко зі сніговими дахами та вогниками",light:"кінематографічне м'яке світло",outfit:"яскравий зимовий одяг",mood:"казкова, добра",art:"стиль сучасного 3D-анімаційного фільму: м'які форми, виразні очі, кінематографічне освітлення"},
+ {k:"Акварельний портрет",g:"linear-gradient(160deg,#5a7fa8,#bcd2ea 55%,#fdfbf6)",d:"Ніжний акварельний портрет на текстурному папері.",
+  scene:"зимові гілки, сніжинки й легкі розводи фарби довкола",light:"світле, повітряне",outfit:"зимовий одяг",mood:"ніжна, легка",art:"ніжний акварельний портрет на текстурному папері, легкі розмиття фарби"},
+ {k:"Ялинкова іграшка",g:"linear-gradient(160deg,#1d3b2a,#3fa36a 50%,#f0c99f)",d:"Портрет усередині скляної кулі на гілці ялинки.",
+  scene:"гілка ялинки з теплою гірляндою, на ній висить скляна ялинкова куля з відблисками",light:"тепле мерехтливе світло гірлянди",outfit:"святковий зимовий одяг",mood:"чарівна, святкова",art:"людина як мініатюрний реалістичний портрет усередині прозорої скляної ялинкової кулі, макрозйомка"},
+ {k:"Новорічний ранок",g:"linear-gradient(160deg,#3a2a4f,#c98aa8 55%,#fde8d8)",d:"Святковий ранок у піжамі, подарунки, за вікном сніг.",
+  scene:"святковий ранок, ліжко з пледом, подарунки біля ялинки, за вікном падає сніг",light:"м'яке ранкове світло з вікна",outfit:"тепла святкова піжама",mood:"щаслива, затишна"},
+ {k:"Вечір біля каміна",g:"linear-gradient(160deg,#2a1208,#c0582a 55%,#f6c88a)",d:"Камін із живим вогнем, панчохи для подарунків, плед.",
+  scene:"кам'яний камін із живим вогнем, святкові панчохи на полиці, гірлянда, крісло з пледом",light:"тепле живе світло полум'я",outfit:"в'язаний светр і теплі шкарпетки",mood:"затишна, спокійна"},
+ {k:"Казкова книжка",g:"linear-gradient(160deg,#2c3a5c,#9a86c9 55%,#fbefd9)",d:"Ілюстрація з дитячої зимової казки, звірята в шарфиках.",
+  scene:"зимове казкове село, поруч звірята в шарфиках — зайчик, лисичка, сова",light:"м'яке казкове світло",outfit:"зимовий одяг",mood:"добра, казкова",art:"ілюстрація з дитячої казкової книжки: м'які мальовані фактури, теплі кольори, ніжні контури"},
+ {k:"Вовняна іграшка",g:"linear-gradient(160deg,#4a3a2a,#c9a27a 55%,#f5ebe0)",d:"Мініатюрна фігурка з валяної вовни на сніжній декорації.",
+  scene:"мініатюрна сніжна декорація з вовни: ялиночки, будиночок, сніжинки",light:"м'яке студійне світло",outfit:"вовняний зимовий одяг",mood:"мила, затишна",art:"мініатюрна фігурка з валяної вовни (фелтинг): ворсиста фактура, м'які форми, ручна робота"}
+];
+const WMOTION={"Казковий зимовий ліс":"сніжинки повільно кружляють, з гілки ялини м'яко зсипається сніг","Біля святкової ялинки":"гірлянди м'яко мерехтять, людина тепло усміхається",
+ "Затишок з какао":"з чашки піднімається пара, полум'я свічок колишеться","Гра в снігу":"летять сніжинки, людина радісно сміється й підкидає жменю снігу",
+ "Українське Різдво":"полум'я свічок колишеться, різдвяна зірка колядників повільно обертається","Зустріч зі Святим Миколаєм":"Святий Миколай простягає подарунок, навколо спалахують сніжинки",
+ "Сани в зимову ніч":"ліхтарики погойдуються, сани легенько рушають, падає сніг","Крижане королівство":"кристали мерехтять, у повітрі кружляє іній",
+ "Зимовий ярмарок":"карусель повільно обертається, гірлянди мерехтять","Ковзанка":"людина плавно ковзає по льоду, гірлянди мерехтять",
+ "Пряникова кухня":"з борошна злітає легкий пил, людина прикрашає пряник глазур'ю","У сніговій кулі":"кулю легенько струшують — сніг кружляє всередині",
+ "Ретро-листівка":"легкий ефект старої плівки, сніжинки повільно падають","3D-мультфільм":"персонаж весело махає рукою, сніжинки кружляють",
+ "Акварельний портрет":"фарба м'яко розтікається, сніжинки з'являються легкими мазками","Ялинкова іграшка":"куля легенько гойдається на гілці, вогники мерехтять",
+ "Новорічний ранок":"людина розгортає подарунок, за вікном падає сніг","Вечір біля каміна":"полум'я в каміні тріпоче, людина затишно кутається в плед",
+ "Казкова книжка":"сторінка ніби оживає: звірята ворушаться, падає сніг","Вовняна іграшка":"фігурка кумедно киває, вовняні сніжинки падають"};
+const WEXPR={smile:"щира тепла усмішка",dream:"мрійливий погляд",laugh:"радісний сміх",wonder:"захоплений погляд угору на сніжинки"};
+const WWHO={girl:["Дівчинка","дівчинка"],boy:["Хлопчик","хлопчик"],woman:["Жінка","жінка"],man:["Чоловік","чоловік"],couple:["Пара","пара (двоє людей)"],
+  family:["Сім'я","сім'я — усі люди з фото"],momkid:["Мама з дитиною","мама з дитиною"],group:["Група дітей","група дітей — усі діти з фото"],pet:["Домашній улюбленець","домашній улюбленець"]};
+const WOUT={keep:"той самий одяг, що на фото",vyshyvanka:"вишиванка і теплий кожушок",sweater:"святковий в'язаний светр із зимовим візерунком",elegant:"елегантне святкове вбрання"};
+const WFRAME={half:"портрет по пояс, обличчя в центрі уваги",close:"крупний план обличчя й плечей",full:"на весь зріст, людина займає більшу частину кадру"};
+const WFMT={p34:"вертикальний формат 3:4",p45:"вертикальний формат 4:5",sq:"квадратний формат 1:1",st:"вертикальний формат 9:16 (сторіс)",ls:"горизонтальний формат 16:9"};
+const WSUGG=["З Новим роком!","Щасливого Різдва!","Зимова казка","З Миколаєм!","Христос народився!"];
+var wFileObj=null, wReady=false;
+(function(){
+  const box=$("wStyles");
+  WSTYLES.forEach((s,i)=>{ const l=document.createElement("label"); l.className="wtile"; l.style.setProperty("--g",s.g);
+    l.innerHTML=`<input type="radio" name="wst" id="wst${i}" value="${i}"${i===0?" checked":""}><b></b>`; l.querySelector("b").textContent=s.k; box.append(l); });
+  Object.entries(WWHO).forEach(([v,[t]])=>{ const o=document.createElement("option"); o.value=v; o.textContent=t; $("wWho").append(o); });
+  WSUGG.forEach(t=>{ const b=document.createElement("button"); b.type="button"; b.className="idea"; b.textContent=t; b.onclick=()=>{ $("wText").value=t; }; $("wSugg").append(b); });
+  const desc=()=>{ $("wDesc").textContent=WSTYLES[+((document.querySelector('input[name=wst]:checked')||{}).value||0)].d; };
+  box.addEventListener("change",desc); desc();
+})();
+function wTake(f){
+  if(!f||!/^image\/(png|jpeg|webp)$/.test(f.type)){ $("wNote").textContent="Підходять фото у форматі JPG, PNG або WebP."; $("wNote").className="note warn"; return; }
+  wFileObj=f; const inner=$("wDropInner"); inner.innerHTML="";
+  const im=document.createElement("img"); im.src=URL.createObjectURL(f); im.alt="Ваше фото";
+  const sm=document.createElement("small"); sm.textContent=f.name+" · натисніть, щоб замінити";
+  inner.append(im,document.createElement("br"),sm);
+  $("wNote").textContent="Фото не зберігається на сайті — воно потрібне, щоб скопіювати його разом із промптом."; $("wNote").className="note";
+  if($("wCopyImg")) $("wCopyImg").hidden=false;
+  wSync();
+}
+$("wFile").onchange=e=>takeW(e);
+function takeW(e){ wTake(e.target.files[0]); }
+(function(){ const d=$("wDrop");
+  ["dragenter","dragover"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add("over");}));
+  ["dragleave","drop"].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove("over");}));
+  d.addEventListener("drop",e=>wTake(e.dataTransfer.files[0])); })();
+function wSync(){ try{ $("wDescribe").hidden=!(typeof sample!=="undefined" && sample && typeof canImg!=="undefined" && canImg && wFileObj); }catch{ $("wDescribe").hidden=true; } }
+function wBuild(){
+  const st=WSTYLES[+((document.querySelector('input[name=wst]:checked')||{}).value||0)];
+  const who=$("wWho").value, whoTxt=WWHO[who][1], pet=who==="pet", many=["couple","family","momkid","group"].includes(who);
+  const plat=$("wPlatform").value, looks=$("wLooks").value.trim(), txt=$("wText").value.trim(), wm=$("wWm").value.trim();
+  const outfit = $("wOutfit").value==="style" ? st.outfit : WOUT[$("wOutfit").value];
+  const p=[];
+  p.push({gemini:"Відредагуй прикріплене фото і створи з нього зимову світлину.",chatgpt:"Створи зображення на основі прикріпленого фото: зимова світлина.",other:"Зимова світлина на основі прикріпленого фото."}[plat]);
+  if(pet) p.push(`ГОЛОВНЕ — СХОЖІСТЬ: на фото ${whoTxt}. Збережи його точно таким, як на фото: порода, забарвлення, відмітини, форма мордочки, очі й вираз.`);
+  else p.push(`ГОЛОВНЕ — СХОЖІСТЬ: на фото ${whoTxt}. Використай прикріплене фото як референс обличчя${many?" для кожної людини":""}. Збережи ${many?"кожне обличчя":"обличчя"} на 100% впізнаваним: ті самі риси, форма обличчя, очей, носа, губ і брів, колір очей, тон шкіри, родимки чи ластовиння, вік, зачіска й колір волосся. Не змінюй пропорції обличчя, не омолоджуй і не старій, не «прикрашай», без ефекту ретуші чи пластику.${many?" Збережи кількість людей, як на фото, без зайвих і без пропущених.":""}`);
+  if(looks) p.push(`Зовнішність: ${looks}.`);
+  p.push(`Сцена: ${st.scene}.`);
+  if(!pet) p.push(`Одяг: ${outfit}.`);
+  p.push(`Кадр: ${pet?{half:"улюбленець у центрі кадру",close:"крупний план мордочки",full:"улюбленець на весь зріст"}[$("wFrame").value]:WFRAME[$("wFrame").value]}.`);
+  if(!pet && $("wExpr").value!=="keep") p.push(`Вираз обличчя: ${WEXPR[$("wExpr").value]} — сам вираз змінюється, але риси обличчя залишаються як на фото.`);
+  p.push(`Освітлення: ${st.light}. Атмосфера: ${st.mood}.`);
+  p.push(st.art ? `Стиль: ${st.art}. Навіть у цьому стилі ${pet?"улюбленець має":"обличчя має"} залишатися впізнаваним, як на фото.`
+               : `Стиль: фотореалістична професійна зимова фотосесія, висока деталізація, ${pet?"природна текстура шерсті, різкий фокус на мордочці":"природна текстура шкіри, різкий фокус на обличчі"}, м'яке розмиття фону, кінематографічна кольорокорекція.`);
+  p.push(`Формат: ${WFMT[$("wFormat").value]}.`);
+  if($("wSeries").checked) p.push(`Створи серію з 4 окремих зображень однієї фотосесії: різні пози, ракурси й емоції, але в кожному кадрі ${pet?"той самий улюбленець і та сама сцена":"те саме впізнаване обличчя, той самий одяг і та сама сцена"}.`);
+  if(txt) p.push(`Напис на світлині: «${txt}» — ${$("wTextPos").value==="top"?"угорі":"унизу"}, великим святковим шрифтом, українською мовою, без помилок, без дрібного тексту. Жодного іншого тексту${wm?", крім бейджа":""}.`);
+  else p.push(`Без написів на зображенні${wm?", крім бейджа":""}; будь-який текст — без помилок, без дрібного тексту.`);
+  if(wm) p.push(`У нижньому куті — невеликий акуратний напівпрозорий бейдж «${wm}».`);
+  p.push(`Без зайвих людей, без спотворених рук і пальців, без деформацій і розмиття обличчя.`);
+  return p.join("\n");
+}
+$("wCopyImg").onclick=async()=>{
+  if(!wFileObj) return;
+  try{
+    const bmp=await createImageBitmap(wFileObj), c=document.createElement("canvas"); c.width=bmp.width; c.height=bmp.height; c.getContext("2d").drawImage(bmp,0,0);
+    const png=await new Promise(r=>c.toBlob(r,"image/png"));
+    await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);
+    flash("toast","Фото скопійовано — вставте його в Gemini або ChatGPT (Ctrl+V)");
+  }catch{ flash("toast","Браузер не дозволив скопіювати фото — прикріпіть його в Gemini чи ChatGPT вручну"); }
+};
+$("wDescribe").onclick=async()=>{
+  if(!sample||!wFileObj) return;
+  const b=$("wDescribe"), old=b.textContent; b.disabled=true; b.textContent="Claude розглядає фото…";
+  try{
+    const r=await sample(`Опиши зовнішність людини або людей на фото для промпту генерації зображення, щоб зберегти схожість: приблизний вік (дитина, підліток, дорослий), колір, довжина і тип волосся, зачіска, колір очей (якщо видно), окуляри, ластовиння, ямочки, борода. Не вгадуй, хто це, і не називай імен. Українською, одним рядком до 35 слів, через коми. Лише опис, без вступу.`,{images:[wFileObj],cache:false,modelTier:"quick"});
+    $("wLooks").value=r.text.replace(/\s+/g," ").trim().replace(/\.$/,"");
+  }catch(e){ $("wNote").textContent=(typeof ERR!=="undefined"&&ERR[e.code])||"Не вдалося описати фото. Впишіть особливості вручну."; $("wNote").className="note warn"; }
+  finally{ b.disabled=false; b.textContent=old; }
+};
+
+$("wRandom").onclick=()=>{ const t=document.querySelectorAll('input[name=wst]'); let i; do{ i=Math.floor(Math.random()*t.length); }while(t[i].checked && t.length>1);
+  t[i].checked=true; t[i].dispatchEvent(new Event("change",{bubbles:true})); t[i].closest(".wtile").scrollIntoView({block:"nearest",behavior:"smooth"}); };
+$("wVideo").onclick=()=>{
+  const st=WSTYLES[+((document.querySelector('input[name=wst]:checked')||{}).value||0)], pet=$("wWho").value==="pet";
+  const indoor=/ялинки|какао|Пряникова|ранок|каміна|іграшка|кулі/.test(st.k);
+  const v=[`Оживи прикріплене зображення (зимову світлину) у коротке відео 6–8 секунд.`,
+    `Збережи ${pet?"улюбленця":"обличчя, одяг"} і сцену точно як на зображенні — риси ${pet?"мордочки":"обличчя"} не змінюються протягом усього відео.`,
+    `Рух: ${WMOTION[st.k]||"повільно падає сніг"}; ${indoor?(pet?"улюбленець ледь помітно дихає":"людина природно кліпає й ледь помітно дихає"):("легкий вітерець ледь ворушить "+(pet?"шерсть":"волосся і шарф")+(pet?"":", людина природно кліпає"))}.`,
+    `Камера: повільний плавний наїзд, без різких рухів і без зміни ракурсу.`,
+    `Світло: ${st.light}. Атмосфера: ${st.mood}.`,
+    `Звук: ${indoor?(/каміна/.test(st.k)?"тихе потріскування дров у каміні":"тиха затишна святкова мелодія"):"тихий зимовий ембієнт, рипіння снігу"}${/Різдво|Миколаєм|ярмарок|ялинки/.test(st.k)?", ледь чутні дзвіночки":""}.`,
+    `Без нового тексту, без спотворень обличчя й рук, без зайвих людей.`];
+  setOut(v.join("\n")); save(out.textContent); syncFav(); $("src").textContent="Промпт для відео — Veo 3.1 / Google Flow, Kling, Grok Imagine";
+  flash("toast","Спершу згенеруйте світлину, потім додайте її у відеосервіс разом із цим промптом");
+};
 /* ---------- збирання промпту ---------- */
 function build(){
   const list = mode==="interactive"?INTERACTIVE:MATERIALS;
@@ -1305,11 +1561,11 @@ const drop=$("drop");
 ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
 drop.addEventListener("drop",e=>takeFile(e.dataTransfer.files[0]));
-document.addEventListener("paste",e=>{ const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/")); if(it){ show("create"); setMode("image"); takeFile(it.getAsFile()); } });
+document.addEventListener("paste",e=>{ const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/")); if(it && mode==="winter"){ wTake(it.getAsFile()); return; } if(it){ show("create"); setMode("image"); takeFile(it.getAsFile()); } });
 
 /* ---------- Claude ---------- */
 let sample=null, canImg=false, busy=false;
-function updateCta(){ $("cta").disabled = busy; }
+function updateCta(){ wSync(); $("cta").disabled = busy; }
 const ERR={not_granted:"Доступ до Claude не надано — його можна увімкнути в дозволах сторінки.",rate_limited:"Забагато запитів. Спробуйте за хвилину.",
   image_rejected:"Це зображення не підходить. Спробуйте інший файл (до 20 МБ).",refused:"Claude не може обробити цей запит. Спробуйте інший зразок.",session_expired:"Потрібно знову увійти в Claude."};
 async function ask(prompt, opts, label){
@@ -1329,7 +1585,13 @@ async function ask(prompt, opts, label){
 
 $("f").addEventListener("submit", async e=>{
   e.preventDefault();
-  if (mode!=="image"){
+  if(mode==="winter"){
+    setOut(wBuild()); save(out.textContent); syncFav(); $("src").textContent="Промпт для зимової світлини";
+    wReady=true; $("wAct").hidden=false; $("wCopyImg").hidden=!wFileObj;
+    if (matchMedia("(max-width:1100px)").matches) out.closest(".panel").scrollIntoView({behavior:"smooth",block:"start"});
+    return;
+  }
+  if ((mode!=="image"&&mode!=="winter")){
     setOut(build()); save(out.textContent); syncFav(); $("src").textContent="Створено з форми";
     if (matchMedia("(max-width:1100px)").matches) out.closest(".panel").scrollIntoView({behavior:"smooth",block:"start"});
     return;
